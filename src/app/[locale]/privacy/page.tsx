@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import { SiteHeader } from "@/components/site-header";
@@ -12,7 +13,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Privacy" });
-  return { title: t("heroTitle"), description: t("metaDescription") };
+  return pageMetadata(locale, "/privacy", {
+    title: t("heroTitle"),
+    description: t("metaDescription"),
+  });
 }
 
 export default function PrivacyPage() {

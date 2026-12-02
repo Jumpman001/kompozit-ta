@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Img } from "@/components/img";
 import { Download, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -16,7 +17,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Certificates" });
-  return { title: t("sectionLabel"), description: t("metaDescription") };
+  return pageMetadata(locale, "/certificates", {
+    title: t("sectionLabel"),
+    description: t("metaDescription"),
+  });
 }
 
 /* Файлы одинаковы для всех языков, тексты — в messages/*.json (Certificates).

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PipeViewer, JointViewer } from "@/components/viewers-lazy";
 import { Link } from "@/i18n/navigation";
 import { Img } from "@/components/img";
@@ -18,7 +19,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Products" });
-  return { title: t("sectionLabel"), description: t("metaDescription") };
+  return pageMetadata(locale, "/products", {
+    title: t("sectionLabel"),
+    description: t("metaDescription"),
+  });
 }
 
 export default function ProductsPage() {

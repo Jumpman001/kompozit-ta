@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 import { Img } from "@/components/img";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -54,6 +57,16 @@ function HeroOverlay() {
 /* ----------------------------------------------------------------
    PAGE
 ---------------------------------------------------------------- */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  return pageMetadata(locale, "", { description: t("description") });
+}
+
 export default function Home() {
   const t = useTranslations("Home");
   const tc = useTranslations("Certificates");

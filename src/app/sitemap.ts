@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { routing } from "@/i18n/routing";
+import { SITE_URL, languageAlternates } from "@/lib/seo";
 
 const routes = [
   { path: "", priority: 1 },
@@ -16,22 +16,13 @@ const routes = [
   { path: "/privacy", priority: 0.3 },
 ];
 
-const BASE = "https://composite.tj";
-
-// ru — язык по умолчанию, без префикса в адресе; tj/en — с префиксом.
-const prefix = (locale: string) => (locale === routing.defaultLocale ? "" : `/${locale}`);
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   return routes.map((r) => ({
-    url: `${BASE}${r.path}`,
+    url: `${SITE_URL}${r.path}`,
     lastModified,
     changeFrequency: "monthly",
     priority: r.priority,
-    alternates: {
-      languages: Object.fromEntries(
-        routing.locales.map((l) => [l, `${BASE}${prefix(l)}${r.path}`])
-      ),
-    },
+    alternates: { languages: languageAlternates(r.path) },
   }));
 }

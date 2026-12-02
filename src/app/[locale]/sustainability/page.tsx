@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ArrowUpRight, Check, Info } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
@@ -15,7 +16,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Sustainability" });
-  return { title: t("heroTitle"), description: t("metaDescription") };
+  return pageMetadata(locale, "/sustainability", {
+    title: t("heroTitle"),
+    description: t("metaDescription"),
+  });
 }
 
 /* Три блока перенесены из тендерной презентации завода: ESG, экономика

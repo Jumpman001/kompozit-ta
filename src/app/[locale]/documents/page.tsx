@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Download, FileText, ShieldCheck, ArrowUpRight, Info } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
@@ -15,7 +16,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Documents" });
-  return { title: t("heroTitle"), description: t("metaDescription") };
+  return pageMetadata(locale, "/documents", {
+    title: t("heroTitle"),
+    description: t("metaDescription"),
+  });
 }
 
 /* Файлы одни для всех языков. Размер и число страниц держим здесь —

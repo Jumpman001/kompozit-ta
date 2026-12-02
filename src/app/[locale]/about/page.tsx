@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Img } from "@/components/img";
 import { ArrowUpRight, Leaf, ShieldCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -16,10 +17,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "About" });
-  return {
+  return pageMetadata(locale, "/about", {
     title: t("sectionLabel"),
     description: t("leadPara1"),
-  };
+  });
 }
 
 /* Логотипы кладите в public/partners (PNG с прозрачным фоном или SVG)
